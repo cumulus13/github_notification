@@ -416,7 +416,7 @@ def maybe_clear_seen(seen):
 
 def monitor(gh, user_login, publishers, exceptions, always, sticky, seen):
     maybe_clear_seen(seen)
-    console.print(f"[bold #00FFFF]{get_date()}[/] - [bold #FFFF00]START monitoring [{user_login}] ...[/]")
+    if CONFIG.get('env', 'name', 'prod').lower() in ('dev', 'development', 'develop'): console.print(f"[bold #00FFFF]{get_date()}[/] - [bold #FFFF00]START monitoring [{user_login}] ...[/]")
 
     new_count = 0
     for notification in fetch_notifications(gh):
@@ -452,7 +452,7 @@ def monitor(gh, user_login, publishers, exceptions, always, sticky, seen):
         if not always:
             seen.add(seen_key)
 
-    console.print(f"[bold #00FFFF]{get_date()}[/] - [bold #FFAA00]END monitoring [{user_login}] ... ({new_count} new)[/]")
+    if CONFIG.get('env', 'name', 'prod').lower() in ('dev', 'development', 'develop'): console.print(f"[bold #00FFFF]{get_date()}[/] - [bold #FFAA00]END monitoring [{user_login}] ... ({new_count} new)[/]")
     return new_count
 
 
