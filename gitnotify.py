@@ -349,7 +349,10 @@ def build_publishers(hosts, max_try=2):
         return []
 
     publishers = []
+    ICON_PATH = ICON_PATH or Path(__file__).parent / "icon.png"
     icon = str(ICON_PATH) if ICON_PATH.exists() else None
+    if not icon or not ICON_PATH.exists() or not ICON_PATH.is_file():
+        print("WARNING [0]: ICON not FOUND !")
     debug(icon = icon)
     log.debug(f"icon: {icon}")
 
@@ -379,13 +382,18 @@ def send_notification(publishers, notification, sticky=False):
     if not publishers:
         return
 
+    ICON_PATH = ICON_PATH or Path(__file__).parent / "icon.png"
+    icon = str(ICON_PATH) if ICON_PATH.exists() else None
+    if not icon or not ICON_PATH.exists() or not ICON_PATH.is_file():
+        print("WARNING [1]: ICON not FOUND !")
+
     title = "New Notification"
     message = f"{notification.subject.title} ({notification.repository.full_name})"
 
     for pub in publishers:
         try:
             # Primary: structured callback object (on_click/on_close/on_timeout)
-            pub.publish(title, message, gntp_callback=Callback(notification), sticky=sticky)
+            pub.publish(title, message, gntp_callback=Callback(notification), sticky=sticky, icon=icon)
         except Exception as e1:
             console.print(f"[bold red]Primary callback failed with error:[/] {e1}") 
             if str(e1).lower() == "timed out":

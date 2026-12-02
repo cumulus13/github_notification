@@ -3,14 +3,24 @@
 # ==========================================
 FROM python:3.12-slim AS builder
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        git \
-    && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /var/lib/apt/lists/partial
+RUN apt-get update
+RUN apt-get install -y --no-install-recommends
+RUN apt-get install -y git
+RUN apt-get install -y wget
+RUN apt-get install -y curl
+RUN apt-get install -y nano
+RUN apt-get install -y net-tools
+RUN apt-get install -y iputils-ping
+RUN apt-get install -y iproute2
+RUN apt-get install -y fish
+RUN apt-get install -y procps
+RUN rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
 
 ARG GIT_TOKEN
-ARG COMMIT_HASH=unknown
+ARG COMMIT_HASH=476fa98d38a0ee25ac51895e1f0ab9d0dfbcdc32
 
 # Clone repos
 RUN git clone https://github.com/cumulus13/github_notfication github_notification

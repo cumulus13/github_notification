@@ -1,0 +1,27 @@
+services:
+  github-notify:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GIT_TOKEN: ${GIT_TOKEN}
+        COMMIT_HASH: ${COMMIT_HASH:-476fa98d38a0ee25ac51895e1f0ab9d0dfbcdc32}
+    hostname: github-notify
+    container_name: github-notify
+    image: github-notify
+    env_file:
+      - ./.env
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 100M
+        reservations:
+          memory: 75M
+    extends:
+      file: ../logging.yml
+      service: logging-gelf
+    volumes:
+      - /containers/github_notification/gitnotify.ini:/apps/github_notification/gitnotify.ini:rw
+    tty: true
+  
