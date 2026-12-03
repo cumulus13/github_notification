@@ -20,7 +20,7 @@ RUN rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 
 ARG GIT_TOKEN
-ARG COMMIT_HASH=476fa98d38a0ee25ac51895e1f0ab9d0dfbcdc32
+ARG COMMIT_HASH=a24fb23acf54acc1e798b35be1c0838580d17f0e
 
 # Clone repos
 RUN git clone https://github.com/cumulus13/github_notfication github_notification

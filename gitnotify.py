@@ -341,6 +341,7 @@ def mark_as_read(notification):
 
 def build_publishers(hosts, max_try=2):
     """Create and register one GNTP publisher per host, retrying registration."""
+    global ICON_PATH
     debug(Publisher = Publisher)
     log.debug(f"Publisher: {Publisher}")
     if Publisher is None:
@@ -379,6 +380,7 @@ def build_publishers(hosts, max_try=2):
 
 
 def send_notification(publishers, notification, sticky=False):
+    global ICON_PATH
     if not publishers:
         return
 

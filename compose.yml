@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
       args:
         GIT_TOKEN: ${GIT_TOKEN}
-        COMMIT_HASH: ${COMMIT_HASH:-476fa98d38a0ee25ac51895e1f0ab9d0dfbcdc32}
+        COMMIT_HASH: ${COMMIT_HASH:-a24fb23acf54acc1e798b35be1c0838580d17f0e}
     hostname: github-notify
     container_name: github-notify
     image: github-notify
